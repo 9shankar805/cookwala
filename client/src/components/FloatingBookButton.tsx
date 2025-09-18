@@ -2,10 +2,12 @@ import { useState, useEffect } from "react";
 import { ChefHat, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
+import { useLocation } from "wouter";
 
 export default function FloatingBookButton() {
   const [isVisible, setIsVisible] = useState(false);
   const { isAuthenticated } = useAuth();
+  const [, navigate] = useLocation();
 
   useEffect(() => {
     const toggleVisibility = () => {
@@ -23,7 +25,7 @@ export default function FloatingBookButton() {
 
   const handleBookNow = () => {
     if (isAuthenticated) {
-      window.location.href = "/booking";
+      navigate("/booking");
     } else {
       window.location.href = "/api/login";
     }
@@ -32,7 +34,10 @@ export default function FloatingBookButton() {
   return (
     <>
       {/* Floating Book Button - visible on mobile only */}
-      <div className="fixed bottom-20 right-4 z-40 md:hidden">
+      <div 
+        className="fixed right-4 z-40 md:hidden"
+        style={{ bottom: `calc(80px + env(safe-area-inset-bottom))` }}
+      >
         <Button
           onClick={handleBookNow}
           size="lg"
@@ -47,13 +52,17 @@ export default function FloatingBookButton() {
       </div>
 
       {/* Quick Action Button - always visible on mobile */}
-      <div className="fixed bottom-20 left-4 z-40 md:hidden">
+      <div 
+        className="fixed left-4 z-40 md:hidden"
+        style={{ bottom: `calc(80px + env(safe-area-inset-bottom))` }}
+      >
         <Button
-          onClick={() => window.location.href = "/menu"}
+          onClick={() => navigate("/menu")}
           variant="outline"
           size="lg"
           className="rounded-full shadow-lg bg-card hover:bg-muted text-foreground px-4 py-4"
           data-testid="floating-menu-button"
+          aria-label="View Menu"
         >
           <Calendar className="h-5 w-5" />
         </Button>

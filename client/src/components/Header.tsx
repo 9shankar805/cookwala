@@ -33,7 +33,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex space-x-8" data-testid="nav-desktop">
+          <nav className="desktop-nav hidden md:flex space-x-8" data-testid="nav-desktop">
             {navigation.map((item) => (
               <Link
                 key={item.name}

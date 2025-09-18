@@ -16,11 +16,11 @@ export default function Landing() {
   });
 
   const { data: specialOccasions } = useQuery({
-    queryKey: ["/api/occasions", "special"],
+    queryKey: ["/api/occasions?category=special"],
   });
 
   const { data: weddingOccasions } = useQuery({
-    queryKey: ["/api/occasions", "wedding"],
+    queryKey: ["/api/occasions?category=wedding"],
   });
 
   const { data: topProfessionals } = useQuery({
@@ -43,15 +43,15 @@ export default function Landing() {
       <HeroCarousel />
       
       {/* Home Services */}
-      <section className="py-16 bg-background">
+      <section className="py-8 md:py-16 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4" data-testid="text-services-title">
+          <div className="text-center mb-8 md:mb-12">
+            <h2 className="text-xl md:text-3xl lg:text-4xl font-bold text-foreground mb-4" data-testid="text-services-title">
               Home Services
             </h2>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
             {services?.map((service) => (
               <ServiceCard
                 key={service.id}
@@ -64,10 +64,10 @@ export default function Landing() {
       </section>
 
       {/* Upcoming Events */}
-      <section className="py-16 bg-muted/50">
+      <section className="py-8 md:py-16 bg-muted/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4" data-testid="text-upcoming-title">
+          <div className="text-center mb-8 md:mb-12">
+            <h2 className="text-xl md:text-3xl lg:text-4xl font-bold text-foreground mb-4" data-testid="text-upcoming-title">
               Upcoming Events
             </h2>
             <p className="text-muted-foreground text-lg" data-testid="text-upcoming-subtitle">
@@ -88,10 +88,10 @@ export default function Landing() {
       </section>
 
       {/* Special Occasions */}
-      <section className="py-16 bg-background">
+      <section className="py-8 md:py-16 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4" data-testid="text-special-title">
+          <div className="text-center mb-8 md:mb-12">
+            <h2 className="text-xl md:text-3xl lg:text-4xl font-bold text-foreground mb-4" data-testid="text-special-title">
               Special Occasions
             </h2>
             <p className="text-muted-foreground text-lg" data-testid="text-special-subtitle">
@@ -112,10 +112,10 @@ export default function Landing() {
       </section>
 
       {/* Wedding Events */}
-      <section className="py-16 bg-muted/50">
+      <section className="py-8 md:py-16 bg-muted/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4" data-testid="text-wedding-title">
+          <div className="text-center mb-8 md:mb-12">
+            <h2 className="text-xl md:text-3xl lg:text-4xl font-bold text-foreground mb-4" data-testid="text-wedding-title">
               Wedding Events
             </h2>
             <p className="text-muted-foreground text-lg" data-testid="text-wedding-subtitle">
@@ -137,10 +137,10 @@ export default function Landing() {
       </section>
 
       {/* Worldwide Cuisines */}
-      <section className="py-16 bg-background">
+      <section className="py-8 md:py-16 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4" data-testid="text-cuisines-title">
+          <div className="text-center mb-8 md:mb-12">
+            <h2 className="text-xl md:text-3xl lg:text-4xl font-bold text-foreground mb-4" data-testid="text-cuisines-title">
               Worldwide Cuisines
             </h2>
             <p className="text-muted-foreground text-lg" data-testid="text-cuisines-subtitle">
@@ -158,7 +158,7 @@ export default function Landing() {
                 <img
                   src={cuisine.imageUrl || "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400"}
                   alt={cuisine.name}
-                  className="w-full h-32 object-cover"
+                  className="w-full h-24 md:h-32 object-cover"
                   data-testid={`img-cuisine-${cuisine.id}`}
                 />
                 <div className="p-4">
@@ -183,10 +183,10 @@ export default function Landing() {
       </section>
 
       {/* Top Rated Professionals */}
-      <section className="py-16 bg-muted/50">
+      <section className="py-8 md:py-16 bg-muted/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4" data-testid="text-professionals-title">
+          <div className="text-center mb-8 md:mb-12">
+            <h2 className="text-xl md:text-3xl lg:text-4xl font-bold text-foreground mb-4" data-testid="text-professionals-title">
               Top Rated Professionals
             </h2>
             <p className="text-muted-foreground text-lg" data-testid="text-professionals-subtitle">
@@ -219,7 +219,7 @@ export default function Landing() {
       {/* How It Works */}
       <section className="py-16 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
+          <div className="text-center mb-8 md:mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4" data-testid="text-howitworks-title">
               How It Works
             </h2>
@@ -267,7 +267,7 @@ export default function Landing() {
       {/* Serving Cities */}
       <section className="py-16 bg-muted/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
+          <div className="text-center mb-8 md:mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4" data-testid="text-cities-title">
               Serving In
             </h2>
@@ -297,7 +297,7 @@ export default function Landing() {
       {/* FAQ Section */}
       <section className="py-16 bg-background">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
+          <div className="text-center mb-8 md:mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4" data-testid="text-faq-title">
               Frequently Asked Questions
             </h2>

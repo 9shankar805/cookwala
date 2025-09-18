@@ -14,6 +14,8 @@ import Cuisines from "@/pages/cuisines";
 import Professionals from "@/pages/professionals";
 import Booking from "@/pages/booking";
 import Checkout from "@/pages/checkout";
+import More from "@/pages/more";
+import Profile from "@/pages/profile";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -28,6 +30,7 @@ function Router() {
           <Route path="/occasions" component={Occasions} />
           <Route path="/cuisines" component={Cuisines} />
           <Route path="/professionals" component={Professionals} />
+          <Route path="/more" component={More} />
         </>
       ) : (
         <>
@@ -38,6 +41,8 @@ function Router() {
           <Route path="/professionals" component={Professionals} />
           <Route path="/booking" component={Booking} />
           <Route path="/checkout" component={Checkout} />
+          <Route path="/profile" component={Profile} />
+          <Route path="/more" component={More} />
         </>
       )}
       <Route component={NotFound} />

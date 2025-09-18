@@ -153,7 +153,7 @@
   @media (max-width: 768px) {
     /* Add bottom padding to account for mobile bottom nav and floating buttons */
     body {
-      padding-bottom: 80px !important;
+      padding-bottom: calc(80px + env(safe-area-inset-bottom)) !important;
     }
     
     /* Mobile grid improvements */

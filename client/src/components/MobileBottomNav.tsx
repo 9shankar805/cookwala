@@ -38,9 +38,10 @@ export default function MobileBottomNav() {
   return (
     <nav 
       className="fixed bottom-0 left-0 right-0 bg-card border-t border-border z-50 md:hidden"
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       data-testid="mobile-bottom-nav"
     >
-      <div className="flex items-center justify-around py-2">
+      <div className="flex items-center justify-around py-3">
         {navItems.map((item) => {
           const Icon = item.icon;
           
@@ -53,11 +54,12 @@ export default function MobileBottomNav() {
             <Link
               key={item.name}
               href={item.href}
-              className={`flex flex-col items-center justify-center py-2 px-3 min-w-0 flex-1 text-xs transition-colors ${
+              className={`flex flex-col items-center justify-center py-2 px-3 min-w-0 flex-1 text-sm min-h-12 transition-colors ${
                 item.current
                   ? "text-primary"
                   : "text-muted-foreground hover:text-primary"
               }`}
+              aria-label={`Navigate to ${item.name}`}
               data-testid={`mobile-nav-${item.name.toLowerCase()}`}
             >
               <Icon className={`h-5 w-5 mb-1 ${item.current ? "fill-current" : ""}`} />
