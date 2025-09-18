@@ -11,10 +11,9 @@ import Header from "@/components/Header";
 
 // Make sure to call `loadStripe` outside of a component's render to avoid
 // recreating the `Stripe` object on every render.
-if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
-  throw new Error('Missing required Stripe key: VITE_STRIPE_PUBLIC_KEY');
-}
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
+const stripePromise = import.meta.env.VITE_STRIPE_PUBLIC_KEY 
+  ? loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY)
+  : null;
 
 const CheckoutForm = ({ bookingDetails }: { bookingDetails: any }) => {
   const stripe = useStripe();
@@ -195,6 +194,26 @@ export default function Checkout() {
 
   if (!isAuthenticated) {
     return null; // Will redirect
+  }
+
+  // Show message if Stripe is not configured
+  if (!stripePromise) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header />
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="text-center py-12">
+            <h1 className="text-3xl font-bold text-foreground mb-4">Payment Not Available</h1>
+            <p className="text-muted-foreground mb-8">
+              Payment processing is currently not configured. Please contact support to complete your booking.
+            </p>
+            <Button onClick={() => setLocation("/booking")} data-testid="button-back-bookings">
+              Back to Bookings
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   if (!clientSecret) {
