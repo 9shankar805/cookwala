@@ -1,0 +1,152 @@
+[
+  {
+    "name": "North Indian",
+    "description": "Rich and flavorful dishes from Northern India featuring tandoor cooking, creamy curries, and aromatic spices",
+    "imageUrl": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=800"
+  },
+  {
+    "name": "Chinese",
+    "description": "Indo-Chinese fusion cuisine with stir-fried dishes, noodles, and spicy sauces",
+    "imageUrl": "https://images.unsplash.com/photo-1563379091339-03246963d29d?w=800"
+  },
+  {
+    "name": "Italian",
+    "description": "Classic Italian cuisine featuring pasta, pizza, and Mediterranean flavors",
+    "imageUrl": "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=800"
+  },
+  {
+    "name": "South Indian",
+    "description": "Traditional South Indian dishes with rice, lentils, coconut, and aromatic spices",
+    "imageUrl": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800"
+  },
+  {
+    "name": "Continental",
+    "description": "European-style cuisine with grilled meats, salads, and refined cooking techniques",
+    "imageUrl": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=800"
+  },
+  {
+    "name": "Barbecue",
+    "description": "Grilled and smoked meats with bold flavors and outdoor cooking style",
+    "imageUrl": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800"
+  },
+  {
+    "name": "Thai",
+    "description": "Authentic Thai cuisine with fresh herbs, coconut milk, and perfect balance of sweet, sour, and spicy",
+    "imageUrl": "https://images.unsplash.com/photo-1559847844-d418898c55ac?w=800"
+  },
+  {
+    "name": "Mexican",
+    "description": "Vibrant Mexican flavors with fresh ingredients, bold spices, and traditional cooking methods",
+    "imageUrl": "https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=800"
+  },
+  {
+    "name": "Japanese",
+    "description": "Traditional Japanese cuisine emphasizing fresh ingredients, umami flavors, and elegant presentation",
+    "imageUrl": "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=800"
+  },
+  {
+    "name": "Mediterranean",
+    "description": "Healthy Mediterranean cuisine with olive oil, fresh vegetables, seafood, and herbs",
+    "imageUrl": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800"
+  },
+  {
+    "name": "Lebanese",
+    "description": "Middle Eastern cuisine with fresh herbs, grilled meats, and flavorful mezze",
+    "imageUrl": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800"
+  },
+  {
+    "name": "Korean",
+    "description": "Korean cuisine featuring fermented flavors, grilled meats, and spicy seasonings",
+    "imageUrl": "https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=800"
+  },
+  {
+    "name": "American",
+    "description": "Classic American comfort food with burgers, steaks, and hearty portions",
+    "imageUrl": "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=800"
+  },
+  {
+    "name": "French",
+    "description": "Elegant French cuisine with refined techniques, rich sauces, and gourmet ingredients",
+    "imageUrl": "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=800"
+  },
+  {
+    "name": "Ghar ka Khana",
+    "description": "Traditional home-style cooking with simple, nutritious, and comfort food dishes",
+    "imageUrl": "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800"
+  },
+  {
+    "name": "Beverages",
+    "description": "Refreshing drinks, traditional beverages, and specialty cocktails",
+    "imageUrl": "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800"
+  },
+  {
+    "name": "Desserts",
+    "description": "Sweet treats, traditional desserts, and international confections",
+    "imageUrl": "https://images.unsplash.com/photo-1488900128323-21503983a07e?w=800"
+  },
+  {
+    "name": "Soups",
+    "description": "Hearty soups, clear broths, and comforting liquid meals",
+    "imageUrl": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800"
+  },
+  {
+    "name": "Vrat ka Khana",
+    "description": "Special fasting food prepared with specific ingredients according to Hindu traditions",
+    "imageUrl": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800"
+  },
+  {
+    "name": "Bengali",
+    "description": "Traditional Bengali cuisine with fish, rice, sweets, and subtle flavors",
+    "imageUrl": "https://images.unsplash.com/photo-1596560548464-f010549b84d7?w=800"
+  },
+  {
+    "name": "Punjabi",
+    "description": "Hearty Punjabi cuisine with rich curries, tandoor breads, and robust flavors",
+    "imageUrl": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=800"
+  },
+  {
+    "name": "Gujarati",
+    "description": "Traditional Gujarati vegetarian cuisine with sweet and savory combinations",
+    "imageUrl": "https://images.unsplash.com/photo-1631452180539-96aca7d48617?w=800"
+  },
+  {
+    "name": "Rajasthani",
+    "description": "Royal Rajasthani cuisine with rich gravies, dal-bati, and desert-inspired flavors",
+    "imageUrl": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800"
+  },
+  {
+    "name": "Maharashtrian",
+    "description": "Traditional Maharashtrian cuisine with street food favorites and regional specialties",
+    "imageUrl": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=800"
+  },
+  {
+    "name": "Hyderabadi",
+    "description": "Royal Hyderabadi cuisine famous for biryani, kebabs, and Nizami flavors",
+    "imageUrl": "https://images.unsplash.com/photo-1563379091339-03246963d29d?w=800"
+  },
+  {
+    "name": "Kashmiri",
+    "description": "Aromatic Kashmiri cuisine with saffron, dry fruits, and traditional wazwan dishes",
+    "imageUrl": "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800"
+  },
+  {
+    "name": "Assamese",
+    "description": "Northeastern Indian cuisine with fish, rice, bamboo shoots, and indigenous ingredients",
+    "imageUrl": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800"
+  },
+  {
+    "name": "Goan",
+    "description": "Coastal Goan cuisine with seafood, coconut, Portuguese influences, and spicy curries",
+    "imageUrl": "https://images.unsplash.com/photo-1604909053601-62c3ce4b0b34?w=800"
+  },
+  {
+    "name": "Kerala",
+    "description": "Traditional Kerala cuisine with coconut, curry leaves, spices, and banana leaves",
+    "imageUrl": "https://images.unsplash.com/photo-1605379399642-870262d3d051?w=800"
+  },
+  {
+    "name": "Tamil",
+    "description": "Authentic Tamil cuisine with rice, lentils, vegetables, and traditional spice blends",
+    "imageUrl": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800"
+  }
+]

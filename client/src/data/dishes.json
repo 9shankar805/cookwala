@@ -1,0 +1,260 @@
+[
+  {
+    "name": "Hariyali Kebab",
+    "cuisineId": "north-indian",
+    "isVeg": true,
+    "isRecommended": true,
+    "description": "Fresh green mint and coriander kebabs with cottage cheese",
+    "ingredients": ["Paneer", "Mint", "Coriander", "Green Chilies", "Yogurt"],
+    "allergens": ["Dairy"]
+  },
+  {
+    "name": "Dahi ke Kebab",
+    "cuisineId": "north-indian",
+    "isVeg": true,
+    "description": "Creamy yogurt based kebabs with aromatic spices",
+    "ingredients": ["Yogurt", "Bread Crumbs", "Ginger", "Garlic", "Spices"],
+    "allergens": ["Dairy", "Gluten"]
+  },
+  {
+    "name": "Paneer Tikka",
+    "cuisineId": "north-indian",
+    "isVeg": true,
+    "isRecommended": true,
+    "description": "Grilled cottage cheese marinated in spiced yogurt",
+    "ingredients": ["Paneer", "Yogurt", "Bell Peppers", "Onions", "Tandoori Masala"],
+    "allergens": ["Dairy"]
+  },
+  {
+    "name": "Mushroom Tikka",
+    "cuisineId": "north-indian",
+    "isVeg": true,
+    "description": "Grilled button mushrooms with Indian spices",
+    "ingredients": ["Button Mushrooms", "Yogurt", "Ginger-Garlic", "Spices"],
+    "allergens": ["Dairy"]
+  },
+  {
+    "name": "French Fries",
+    "cuisineId": "continental",
+    "isVeg": true,
+    "isFried": true,
+    "description": "Crispy golden potato fries",
+    "ingredients": ["Potatoes", "Oil", "Salt"],
+    "allergens": []
+  },
+  {
+    "name": "Crispy Fried Corn",
+    "cuisineId": "continental",
+    "isVeg": true,
+    "isFried": true,
+    "isRecommended": true,
+    "description": "Sweet corn kernels fried with butter and herbs",
+    "ingredients": ["Sweet Corn", "Butter", "Black Pepper", "Salt", "Herbs"],
+    "allergens": ["Dairy"]
+  },
+  {
+    "name": "Chilli Chicken",
+    "cuisineId": "chinese",
+    "isVeg": false,
+    "isRecommended": true,
+    "isFried": true,
+    "description": "Spicy Indo-Chinese chicken with bell peppers",
+    "ingredients": ["Chicken", "Bell Peppers", "Onions", "Soy Sauce", "Chili Sauce"],
+    "allergens": ["Soy"]
+  },
+  {
+    "name": "Chicken Seekh Kebab",
+    "cuisineId": "north-indian",
+    "isVeg": false,
+    "isRecommended": true,
+    "description": "Minced chicken kebabs grilled on skewers",
+    "ingredients": ["Chicken Mince", "Onions", "Ginger-Garlic", "Spices"],
+    "allergens": []
+  },
+  {
+    "name": "Chicken Lollipop",
+    "cuisineId": "chinese",
+    "isVeg": false,
+    "isFried": true,
+    "description": "Chicken drumettes shaped like lollipops",
+    "ingredients": ["Chicken Wings", "Cornflour", "Soy Sauce", "Chili Sauce"],
+    "allergens": ["Soy", "Gluten"]
+  },
+  {
+    "name": "Butter Chicken",
+    "cuisineId": "north-indian",
+    "isVeg": false,
+    "isRecommended": true,
+    "description": "Creamy tomato-based chicken curry with rich spices",
+    "ingredients": ["Chicken", "Tomatoes", "Butter", "Cream", "Onions", "Spices"],
+    "allergens": ["Dairy"]
+  },
+  {
+    "name": "Dal Makhani",
+    "cuisineId": "north-indian",
+    "isVeg": true,
+    "isRecommended": true,
+    "description": "Rich black lentils cooked with butter and cream",
+    "ingredients": ["Black Lentils", "Butter", "Cream", "Tomatoes", "Spices"],
+    "allergens": ["Dairy"]
+  },
+  {
+    "name": "Chicken Biryani",
+    "cuisineId": "north-indian",
+    "isVeg": false,
+    "isRecommended": true,
+    "description": "Aromatic basmati rice cooked with spiced chicken",
+    "ingredients": ["Basmati Rice", "Chicken", "Yogurt", "Onions", "Saffron", "Spices"],
+    "allergens": ["Dairy"]
+  },
+  {
+    "name": "Veg Hakka Noodles",
+    "cuisineId": "chinese",
+    "isVeg": true,
+    "description": "Stir-fried noodles with vegetables",
+    "ingredients": ["Noodles", "Cabbage", "Carrots", "Bell Peppers", "Soy Sauce"],
+    "allergens": ["Gluten", "Soy"]
+  },
+  {
+    "name": "Margherita Pizza",
+    "cuisineId": "italian",
+    "isVeg": true,
+    "isRecommended": true,
+    "description": "Classic pizza with tomato, mozzarella, and basil",
+    "ingredients": ["Pizza Dough", "Tomato Sauce", "Mozzarella", "Basil", "Olive Oil"],
+    "allergens": ["Gluten", "Dairy"]
+  },
+  {
+    "name": "Pasta Alfredo",
+    "cuisineId": "italian",
+    "isVeg": true,
+    "description": "Creamy white sauce pasta with herbs",
+    "ingredients": ["Pasta", "Butter", "Cream", "Parmesan", "Garlic", "Herbs"],
+    "allergens": ["Gluten", "Dairy"]
+  },
+  {
+    "name": "Masala Dosa",
+    "cuisineId": "south-indian",
+    "isVeg": true,
+    "isRecommended": true,
+    "description": "Crispy rice crepe with spiced potato filling",
+    "ingredients": ["Rice", "Urad Dal", "Potatoes", "Curry Leaves", "Mustard Seeds"],
+    "allergens": []
+  },
+  {
+    "name": "Idli Sambar",
+    "cuisineId": "south-indian",
+    "isVeg": true,
+    "description": "Steamed rice cakes with lentil curry",
+    "ingredients": ["Rice", "Urad Dal", "Toor Dal", "Tamarind", "Vegetables"],
+    "allergens": []
+  },
+  {
+    "name": "Chicken Curry",
+    "cuisineId": "south-indian",
+    "isVeg": false,
+    "description": "Spicy South Indian chicken curry with coconut",
+    "ingredients": ["Chicken", "Coconut", "Curry Leaves", "Tamarind", "Spices"],
+    "allergens": []
+  },
+  {
+    "name": "Fish Curry",
+    "cuisineId": "south-indian",
+    "isVeg": false,
+    "isRecommended": true,
+    "description": "Tangy fish curry with coconut milk",
+    "ingredients": ["Fish", "Coconut Milk", "Tamarind", "Curry Leaves", "Spices"],
+    "allergens": ["Fish"]
+  },
+  {
+    "name": "Pad Thai",
+    "cuisineId": "thai",
+    "isVeg": false,
+    "description": "Sweet and sour Thai noodles with shrimp",
+    "ingredients": ["Rice Noodles", "Shrimp", "Tamarind", "Fish Sauce", "Peanuts"],
+    "allergens": ["Shellfish", "Fish", "Nuts"]
+  },
+  {
+    "name": "Green Curry",
+    "cuisineId": "thai",
+    "isVeg": true,
+    "description": "Spicy Thai green curry with vegetables",
+    "ingredients": ["Green Curry Paste", "Coconut Milk", "Thai Basil", "Vegetables"],
+    "allergens": []
+  },
+  {
+    "name": "Chicken Tacos",
+    "cuisineId": "mexican",
+    "isVeg": false,
+    "description": "Soft tacos with spiced chicken and salsa",
+    "ingredients": ["Chicken", "Tortillas", "Salsa", "Cheese", "Lettuce"],
+    "allergens": ["Gluten", "Dairy"]
+  },
+  {
+    "name": "Vegetable Quesadilla",
+    "cuisineId": "mexican",
+    "isVeg": true,
+    "description": "Grilled tortilla with cheese and vegetables",
+    "ingredients": ["Tortillas", "Cheese", "Bell Peppers", "Onions", "Beans"],
+    "allergens": ["Gluten", "Dairy"]
+  },
+  {
+    "name": "BBQ Chicken Wings",
+    "cuisineId": "barbecue",
+    "isVeg": false,
+    "isRecommended": true,
+    "description": "Grilled chicken wings with BBQ sauce",
+    "ingredients": ["Chicken Wings", "BBQ Sauce", "Honey", "Garlic", "Spices"],
+    "allergens": []
+  },
+  {
+    "name": "Grilled Paneer",
+    "cuisineId": "barbecue",
+    "isVeg": true,
+    "description": "Marinated cottage cheese grilled to perfection",
+    "ingredients": ["Paneer", "Yogurt", "Mint", "Spices", "Bell Peppers"],
+    "allergens": ["Dairy"]
+  },
+  {
+    "name": "Caesar Salad",
+    "cuisineId": "continental",
+    "isVeg": true,
+    "description": "Fresh romaine lettuce with Caesar dressing",
+    "ingredients": ["Romaine Lettuce", "Parmesan", "Croutons", "Caesar Dressing"],
+    "allergens": ["Dairy", "Gluten", "Eggs"]
+  },
+  {
+    "name": "Grilled Salmon",
+    "cuisineId": "continental",
+    "isVeg": false,
+    "isRecommended": true,
+    "description": "Fresh Atlantic salmon grilled with herbs",
+    "ingredients": ["Salmon", "Lemon", "Herbs", "Olive Oil", "Garlic"],
+    "allergens": ["Fish"]
+  },
+  {
+    "name": "Chocolate Brownie",
+    "cuisineId": "desserts",
+    "isVeg": true,
+    "description": "Rich chocolate brownie with walnuts",
+    "ingredients": ["Dark Chocolate", "Butter", "Sugar", "Eggs", "Flour", "Walnuts"],
+    "allergens": ["Gluten", "Dairy", "Eggs", "Nuts"]
+  },
+  {
+    "name": "Gulab Jamun",
+    "cuisineId": "desserts",
+    "isVeg": true,
+    "isRecommended": true,
+    "description": "Traditional Indian sweet dumplings in sugar syrup",
+    "ingredients": ["Milk Powder", "Sugar", "Cardamom", "Rose Water"],
+    "allergens": ["Dairy"]
+  },
+  {
+    "name": "Fresh Lime Water",
+    "cuisineId": "beverages",
+    "isVeg": true,
+    "description": "Refreshing lime water with mint",
+    "ingredients": ["Fresh Lime", "Water", "Sugar", "Mint", "Salt"],
+    "allergens": []
+  }
+]

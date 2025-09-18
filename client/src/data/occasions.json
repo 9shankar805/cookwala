@@ -1,0 +1,181 @@
+[
+  {
+    "name": "Vishwakarma Pooja",
+    "description": "Traditional Hindu festival celebrating Lord Vishwakarma, the divine architect",
+    "category": "upcoming",
+    "date": "2024-09-19",
+    "imageUrl": "https://images.unsplash.com/photo-1591274911174-cc40ab78e9b0?w=800"
+  },
+  {
+    "name": "Navratri",
+    "description": "Nine-night Hindu festival celebrating the divine feminine",
+    "category": "upcoming",
+    "date": "2024-09-22",
+    "imageUrl": "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?w=800"
+  },
+  {
+    "name": "Daughter's Day",
+    "description": "Special day to celebrate daughters and their achievements",
+    "category": "upcoming",
+    "date": "2024-09-28",
+    "imageUrl": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800"
+  },
+  {
+    "name": "Durga Pooja",
+    "description": "Major Hindu festival celebrating Goddess Durga",
+    "category": "upcoming",
+    "date": "2024-10-02",
+    "imageUrl": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800"
+  },
+  {
+    "name": "Dandiya Night",
+    "description": "Traditional Gujarati dance celebration during Navratri",
+    "category": "upcoming",
+    "date": "2024-10-01",
+    "imageUrl": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800"
+  },
+  {
+    "name": "Birthday Party",
+    "description": "Celebrate special birthdays with delicious food and memorable moments",
+    "category": "special",
+    "imageUrl": "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=800"
+  },
+  {
+    "name": "House Party",
+    "description": "Intimate gatherings at home with friends and family",
+    "category": "special",
+    "imageUrl": "https://images.unsplash.com/photo-1529543775781-2853d0191d33?w=800"
+  },
+  {
+    "name": "Inviting Guests",
+    "description": "Special occasions when hosting important guests at home",
+    "category": "special",
+    "imageUrl": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800"
+  },
+  {
+    "name": "Pooja Ceremony",
+    "description": "Religious ceremonies and prayer gatherings at home",
+    "category": "special",
+    "imageUrl": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800"
+  },
+  {
+    "name": "Anniversary",
+    "description": "Celebrate wedding anniversaries and relationship milestones",
+    "category": "special",
+    "imageUrl": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800"
+  },
+  {
+    "name": "Baby Shower",
+    "description": "Celebration of new life and welcoming the baby",
+    "category": "special",
+    "imageUrl": "https://images.unsplash.com/photo-1522079165702-1b05d91b57b8?w=800"
+  },
+  {
+    "name": "House Warming",
+    "description": "Celebrate moving into a new home with traditional ceremonies",
+    "category": "special",
+    "imageUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800"
+  },
+  {
+    "name": "Kitty Party",
+    "description": "Fun gatherings with friends for socializing and entertainment",
+    "category": "special",
+    "imageUrl": "https://images.unsplash.com/photo-1529543775781-2853d0191d33?w=800"
+  },
+  {
+    "name": "High Tea",
+    "description": "Elegant afternoon tea parties with sophisticated snacks",
+    "category": "special",
+    "imageUrl": "https://images.unsplash.com/photo-1571115764595-644a1f56a55c?w=800"
+  },
+  {
+    "name": "Corporate Event",
+    "description": "Professional gatherings and corporate celebrations",
+    "category": "special",
+    "imageUrl": "https://images.unsplash.com/photo-1511578314322-379afb476865?w=800"
+  },
+  {
+    "name": "Weekend Chill",
+    "description": "Relaxed weekend gatherings with casual dining",
+    "category": "special",
+    "imageUrl": "https://images.unsplash.com/photo-1529543775781-2853d0191d33?w=800"
+  },
+  {
+    "name": "Other Occasion",
+    "description": "Custom occasions and personalized celebrations",
+    "category": "special",
+    "imageUrl": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800"
+  },
+  {
+    "name": "Bachelor Party",
+    "description": "Pre-wedding celebration for the groom-to-be",
+    "category": "wedding",
+    "imageUrl": "https://images.unsplash.com/photo-1529543775781-2853d0191d33?w=800"
+  },
+  {
+    "name": "Hen's Night",
+    "description": "Pre-wedding celebration for the bride-to-be",
+    "category": "wedding",
+    "imageUrl": "https://images.unsplash.com/photo-1522079165702-1b05d91b57b8?w=800"
+  },
+  {
+    "name": "Roka",
+    "description": "Traditional ceremony marking the engagement",
+    "category": "wedding",
+    "imageUrl": "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=800"
+  },
+  {
+    "name": "Engagement",
+    "description": "Formal engagement ceremony with family and friends",
+    "category": "wedding",
+    "imageUrl": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800"
+  },
+  {
+    "name": "Haldi",
+    "description": "Pre-wedding turmeric ceremony for purification",
+    "category": "wedding",
+    "imageUrl": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800"
+  },
+  {
+    "name": "Mehendi",
+    "description": "Traditional henna application ceremony before wedding",
+    "category": "wedding",
+    "imageUrl": "https://images.unsplash.com/photo-1522079165702-1b05d91b57b8?w=800"
+  },
+  {
+    "name": "Wedding",
+    "description": "The main wedding ceremony and celebration",
+    "category": "wedding",
+    "imageUrl": "https://images.unsplash.com/photo-1519741497674-611481863552?w=800"
+  },
+  {
+    "name": "Reception",
+    "description": "Post-wedding celebration and reception party",
+    "category": "wedding",
+    "imageUrl": "https://images.unsplash.com/photo-1519741497674-611481863552?w=800"
+  },
+  {
+    "name": "Bachelorette Party",
+    "description": "Modern pre-wedding celebration for the bride",
+    "category": "wedding",
+    "imageUrl": "https://images.unsplash.com/photo-1522079165702-1b05d91b57b8?w=800"
+  },
+  {
+    "name": "Sangeet Event",
+    "description": "Musical evening with dance and performances",
+    "category": "wedding",
+    "imageUrl": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800"
+  },
+  {
+    "name": "Cocktail Night",
+    "description": "Pre-wedding cocktail party with drinks and appetizers",
+    "category": "wedding",
+    "imageUrl": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=800"
+  },
+  {
+    "name": "Marriage",
+    "description": "Traditional marriage ceremony with cultural rituals",
+    "category": "wedding",
+    "imageUrl": "https://images.unsplash.com/photo-1519741497674-611481863552?w=800"
+  }
+]
