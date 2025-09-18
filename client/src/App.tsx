@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import FloatingBookButton from "@/components/FloatingBookButton";
 import Landing from "@/pages/landing";
+import LoginPage from "@/pages/login";
 import Home from "@/pages/home";
 import Menu from "@/pages/menu";
 import Occasions from "@/pages/occasions";
@@ -23,6 +24,9 @@ function Router() {
 
   return (
     <Switch>
+      {/* Login page accessible to everyone */}
+      <Route path="/login" component={LoginPage} />
+      
       {isLoading || !isAuthenticated ? (
         <>
           <Route path="/" component={Landing} />
