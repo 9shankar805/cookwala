@@ -148,4 +148,61 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+  
+  /* Mobile responsive utilities */
+  @media (max-width: 768px) {
+    /* Add bottom padding to account for mobile bottom nav and floating buttons */
+    body {
+      padding-bottom: 80px !important;
+    }
+    
+    /* Mobile grid improvements */
+    .mobile-grid-cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+    
+    .mobile-grid-cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+    
+    /* Mobile card sizing */
+    .mobile-card {
+      padding: 0.75rem;
+    }
+    
+    .mobile-card img {
+      height: 7rem;
+      object-fit: cover;
+    }
+    
+    /* Mobile typography */
+    .mobile-title {
+      font-size: 1.5rem;
+      line-height: 2rem;
+    }
+    
+    .mobile-subtitle {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+  }
+  
+  /* Floating button animations */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .floating-animation {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  /* Hide desktop nav on mobile when mobile nav is present */
+  @media (max-width: 768px) {
+    .desktop-nav {
+      display: none;
+    }
+  }
 }

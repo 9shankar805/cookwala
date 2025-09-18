@@ -4,6 +4,8 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
+import MobileBottomNav from "@/components/MobileBottomNav";
+import FloatingBookButton from "@/components/FloatingBookButton";
 import Landing from "@/pages/landing";
 import Home from "@/pages/home";
 import Menu from "@/pages/menu";
@@ -49,6 +51,8 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <Router />
+        <MobileBottomNav />
+        <FloatingBookButton />
       </TooltipProvider>
     </QueryClientProvider>
   );
