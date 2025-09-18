@@ -9,11 +9,16 @@ import {
   integer,
   decimal,
   boolean,
-  uuid
+  uuid,
+  pgEnum,
+  check
 } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
+
+// Authentication provider enum
+export const authProviderEnum = pgEnum("auth_provider", ["replit", "google", "email", "phone"]);
 
 // Session storage table.
 export const sessions = pgTable(
@@ -30,14 +35,29 @@ export const sessions = pgTable(
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   email: varchar("email").unique(),
+  phone: varchar("phone", { length: 20 }).unique(), // E.164 format
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   profileImageUrl: varchar("profile_image_url"),
+  passwordHash: varchar("password_hash"), // for email/password auth
+  authProvider: varchar("auth_provider").notNull().default("replit"),
+  googleId: varchar("google_id").unique(), // for Google OAuth
+  replitId: varchar("replit_id").unique(), // for Replit OAuth
+  phoneVerified: boolean("phone_verified").default(false),
+  emailVerified: boolean("email_verified").default(false),
   stripeCustomerId: varchar("stripe_customer_id"),
   stripeSubscriptionId: varchar("stripe_subscription_id"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
-});
+}, (table) => [
+  // Database constraints to ensure data integrity per auth provider
+  check("user_auth_integrity", sql`
+    (auth_provider = 'email' AND email IS NOT NULL AND password_hash IS NOT NULL) OR
+    (auth_provider = 'google' AND google_id IS NOT NULL AND email IS NOT NULL) OR
+    (auth_provider = 'replit' AND replit_id IS NOT NULL) OR
+    (auth_provider = 'phone' AND phone IS NOT NULL)
+  `)
+]);
 
 // Services
 export const services = pgTable("services", {
@@ -202,6 +222,82 @@ export type City = typeof cities.$inferSelect;
 export type InsertCity = typeof cities.$inferInsert;
 
 // Insert schemas for validation
+export const baseUserSchema = createInsertSchema(users).omit({ 
+  id: true, 
+  createdAt: true, 
+  updatedAt: true 
+});
+
+// Phone number regex for E.164 format
+const phoneRegex = /^\+[1-9]\d{1,14}$/;
+
+// Discriminated union for authentication providers
+export const insertUserSchema = z.discriminatedUnion("authProvider", [
+  // Email/password authentication
+  z.object({
+    authProvider: z.literal("email"),
+    email: z.string().email("Invalid email format"),
+    passwordHash: z.string().min(1, "Password hash is required"),
+    firstName: z.string().optional().nullable(),
+    lastName: z.string().optional().nullable(),
+    profileImageUrl: z.string().optional().nullable(),
+    phone: z.string().optional().nullable(),
+    googleId: z.string().optional().nullable(),
+    replitId: z.string().optional().nullable(),
+    phoneVerified: z.boolean().optional(),
+    emailVerified: z.boolean().optional(),
+    stripeCustomerId: z.string().optional().nullable(),
+    stripeSubscriptionId: z.string().optional().nullable(),
+  }),
+  // Google OAuth authentication
+  z.object({
+    authProvider: z.literal("google"),
+    googleId: z.string().min(1, "Google ID is required"),
+    email: z.string().email("Invalid email format"),
+    firstName: z.string().optional().nullable(),
+    lastName: z.string().optional().nullable(),
+    profileImageUrl: z.string().optional().nullable(),
+    phone: z.string().optional().nullable(),
+    passwordHash: z.string().optional().nullable(),
+    replitId: z.string().optional().nullable(),
+    phoneVerified: z.boolean().optional(),
+    emailVerified: z.boolean().optional(),
+    stripeCustomerId: z.string().optional().nullable(),
+    stripeSubscriptionId: z.string().optional().nullable(),
+  }),
+  // Phone authentication
+  z.object({
+    authProvider: z.literal("phone"),
+    phone: z.string().regex(phoneRegex, "Invalid phone number format (E.164 required)"),
+    firstName: z.string().optional().nullable(),
+    lastName: z.string().optional().nullable(),
+    profileImageUrl: z.string().optional().nullable(),
+    email: z.string().optional().nullable(),
+    passwordHash: z.string().optional().nullable(),
+    googleId: z.string().optional().nullable(),
+    replitId: z.string().optional().nullable(),
+    phoneVerified: z.boolean().optional(),
+    emailVerified: z.boolean().optional(),
+    stripeCustomerId: z.string().optional().nullable(),
+    stripeSubscriptionId: z.string().optional().nullable(),
+  }),
+  // Replit OAuth authentication  
+  z.object({
+    authProvider: z.literal("replit"),
+    replitId: z.string().min(1, "Replit ID is required"),
+    email: z.string().email("Invalid email format").optional().nullable(),
+    firstName: z.string().optional().nullable(),
+    lastName: z.string().optional().nullable(),
+    profileImageUrl: z.string().optional().nullable(),
+    phone: z.string().optional().nullable(),
+    passwordHash: z.string().optional().nullable(),
+    googleId: z.string().optional().nullable(),
+    phoneVerified: z.boolean().optional(),
+    emailVerified: z.boolean().optional(),
+    stripeCustomerId: z.string().optional().nullable(),
+    stripeSubscriptionId: z.string().optional().nullable(),
+  }),
+]);
 export const insertServiceSchema = createInsertSchema(services);
 export const insertProfessionalSchema = createInsertSchema(professionals);
 export const insertCuisineSchema = createInsertSchema(cuisines);
