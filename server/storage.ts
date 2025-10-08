@@ -273,4 +273,36 @@ export class DatabaseStorage implements IStorage {
   }
 }
 
-export const storage = new DatabaseStorage();
+// Mock storage for development
+class MockStorage implements IStorage {
+  async getUser(id: string) { return { id, email: 'dev@example.com', firstName: 'Dev', lastName: 'User' } as any; }
+  async upsertUser(user: UpsertUser) { return { ...user, id: user.id || 'dev-user' } as any; }
+  async updateUserStripeInfo(userId: string, stripeInfo: any) { return { id: userId } as any; }
+  async getServices() { return []; }
+  async getServiceById(id: string) { return undefined; }
+  async createService(service: InsertService) { return service as any; }
+  async getProfessionals(serviceId?: string) { return []; }
+  async getProfessionalById(id: string) { return undefined; }
+  async getTopRatedProfessionals(limit?: number) { return []; }
+  async createProfessional(professional: InsertProfessional) { return professional as any; }
+  async getCuisines() { return []; }
+  async getCuisineById(id: string) { return undefined; }
+  async createCuisine(cuisine: InsertCuisine) { return cuisine as any; }
+  async getDishes(filters?: any) { return []; }
+  async getDishById(id: string) { return undefined; }
+  async getDishesByCuisine(cuisineId: string) { return []; }
+  async createDish(dish: InsertDish) { return dish as any; }
+  async getOccasions(category?: string) { return []; }
+  async getOccasionById(id: string) { return undefined; }
+  async getUpcomingOccasions() { return []; }
+  async createOccasion(occasion: InsertOccasion) { return occasion as any; }
+  async getBookings(userId?: string) { return []; }
+  async getBookingById(id: string) { return undefined; }
+  async createBooking(booking: InsertBooking) { return { ...booking, id: 'mock-booking' } as any; }
+  async updateBookingStatus(id: string, status: string) { return { id, status } as any; }
+  async updateBookingPayment(id: string, paymentIntentId: string) { return { id, paymentIntentId } as any; }
+  async getCities() { return []; }
+  async createCity(city: InsertCity) { return city as any; }
+}
+
+export const storage = process.env.NODE_ENV === 'development' ? new MockStorage() : new DatabaseStorage();

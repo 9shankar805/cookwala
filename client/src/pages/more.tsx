@@ -1,7 +1,7 @@
 import Header from "@/components/Header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Settings, Help, Info, Mail, Users } from "lucide-react";
+import { Settings, HelpCircle, Info, Mail, Users } from "lucide-react";
 
 export default function More() {
   const menuItems = [
@@ -12,7 +12,7 @@ export default function More() {
       action: () => alert("Settings coming soon!")
     },
     {
-      icon: Help,
+      icon: HelpCircle,
       title: "Help & Support",
       description: "Get help with your account",
       action: () => alert("Support coming soon!")

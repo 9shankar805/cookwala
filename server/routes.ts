@@ -14,11 +14,21 @@ if (process.env.STRIPE_SECRET_KEY) {
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Auth middleware
-  await setupAuth(app);
+  // Auth middleware - skip in development
+  if (process.env.NODE_ENV !== 'development') {
+    await setupAuth(app);
+  }
+
+  // Mock auth middleware for development
+  const devAuth = (req: any, res: any, next: any) => {
+    if (process.env.NODE_ENV === 'development') {
+      req.user = { claims: { sub: 'dev-user-123' } };
+    }
+    next();
+  };
 
   // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+  app.get('/api/auth/user', process.env.NODE_ENV === 'development' ? devAuth : isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const user = await storage.getUser(userId);
@@ -191,7 +201,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Booking routes
-  app.get('/api/bookings', isAuthenticated, async (req: any, res) => {
+  app.get('/api/bookings', process.env.NODE_ENV === 'development' ? devAuth : isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const bookings = await storage.getBookings(userId);
@@ -202,7 +212,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/bookings/:id', isAuthenticated, async (req: any, res) => {
+  app.get('/api/bookings/:id', process.env.NODE_ENV === 'development' ? devAuth : isAuthenticated, async (req: any, res) => {
     try {
       const booking = await storage.getBookingById(req.params.id);
       if (!booking) {
@@ -222,7 +232,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/bookings', isAuthenticated, async (req: any, res) => {
+  app.post('/api/bookings', process.env.NODE_ENV === 'development' ? devAuth : isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const bookingData = { ...req.body, userId };
@@ -238,7 +248,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch('/api/bookings/:id/status', isAuthenticated, async (req: any, res) => {
+  app.patch('/api/bookings/:id/status', process.env.NODE_ENV === 'development' ? devAuth : isAuthenticated, async (req: any, res) => {
     try {
       const { status } = req.body;
       const booking = await storage.updateBookingStatus(req.params.id, status);
@@ -261,7 +271,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Stripe payment routes
-  app.post("/api/create-payment-intent", isAuthenticated, async (req: any, res) => {
+  app.post("/api/create-payment-intent", process.env.NODE_ENV === 'development' ? devAuth : isAuthenticated, async (req: any, res) => {
     try {
       if (!stripe) {
         return res.status(501).json({ message: "Payment processing is not configured. Stripe keys are required." });

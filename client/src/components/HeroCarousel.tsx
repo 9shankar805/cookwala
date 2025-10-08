@@ -1,35 +1,36 @@
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { IMAGES } from "@/assets/images";
 
 const slides = [
   {
     id: "cooks",
     title: "Cooks & Chefs at Home",
     subtitle: "Professional cooking services starting from ₹299",
-    desktopImage: "https://www.coox.in/cdn-cgi/image/width=3840/https://coox-new.s3.ap-south-1.amazonaws.com/images/website/homePage/home-page-img-00994796-906b-4310-8420-d70cf7cc542b.jpeg?v=1755858601164",
-    mobileImage: "https://www.coox.in/cdn-cgi/image/width=3840/https://coox-beta.s3.ap-south-1.amazonaws.com/images/website/homePage/chef_service_mobile.png?v=1658245155",
+    desktopImage: IMAGES.slider.cooks,
+    mobileImage: IMAGES.slider.cooks,
   },
   {
     id: "bartenders",
     title: "Bartenders at Home",
     subtitle: "Expert cocktail makers starting from ₹999",
-    desktopImage: "https://www.coox.in/cdn-cgi/image/width=3840/https://coox-beta.s3.ap-south-1.amazonaws.com/images/website/homePage/bartender_service_desktop.png",
-    mobileImage: "https://www.coox.in/cdn-cgi/image/width=3840/https://coox-beta.s3.ap-south-1.amazonaws.com/images/website/homePage/bartender_service_mobile.png?v=1658245154",
+    desktopImage: IMAGES.slider.bartenders,
+    mobileImage: IMAGES.slider.bartenders,
   },
   {
     id: "waiters",
     title: "Waiters & Servers",
     subtitle: "Professional service staff starting from ₹799",
-    desktopImage: "https://www.coox.in/cdn-cgi/image/width=3840/https://coox-beta.s3.ap-south-1.amazonaws.com/images/website/homePage/waiter_service_desktop.png",
-    mobileImage: "https://www.coox.in/cdn-cgi/image/width=3840/https://coox-beta.s3.ap-south-1.amazonaws.com/images/website/homePage/waiter_service_mobile.png?v=1658245154",
+    desktopImage: IMAGES.slider.waiters,
+    mobileImage: IMAGES.slider.waiters,
   },
   {
     id: "cleaners",
     title: "Kitchen Cleaners",
     subtitle: "Professional cleaning service starting from ₹799",
-    desktopImage: "https://www.coox.in/cdn-cgi/image/width=3840/https://coox-beta.s3.ap-south-1.amazonaws.com/images/website/homePage/cleaner_service_desktop.png",
-    mobileImage: "https://www.coox.in/cdn-cgi/image/width=3840/https://coox-beta.s3.ap-south-1.amazonaws.com/images/website/homePage/cleaner_service_mobile.png?v=1658245154",
+    desktopImage: IMAGES.slider.cleaners,
+    mobileImage: IMAGES.slider.cleaners,
   },
 ];
 
@@ -73,14 +74,16 @@ export default function HeroCarousel() {
               <img
                 src={slide.desktopImage}
                 alt={slide.title}
-                className="w-full h-96 md:h-[500px] object-cover hidden md:block"
+                className="w-full h-64 md:h-80 object-cover hidden md:block"
+                onError={(e) => console.log('Image failed to load:', slide.desktopImage)}
                 data-testid={`img-desktop-${slide.id}`}
               />
               {/* Mobile image */}
               <img
                 src={slide.mobileImage}
                 alt={slide.title}
-                className="w-full h-80 object-cover md:hidden"
+                className="w-full h-48 object-cover md:hidden"
+                onError={(e) => console.log('Image failed to load:', slide.mobileImage)}
                 data-testid={`img-mobile-${slide.id}`}
               />
               
@@ -103,7 +106,7 @@ export default function HeroCarousel() {
                     size="lg"
                     className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3"
                     data-testid={`button-book-${slide.id}`}
-                    onClick={() => window.location.href = "/api/login"}
+                    onClick={() => window.location.href = "/booking"}
                   >
                     Book Now
                   </Button>
@@ -115,7 +118,7 @@ export default function HeroCarousel() {
 
         {/* Navigation Arrows */}
         <button
-          className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-2 rounded-full shadow-lg transition-colors"
+          className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-2 rounded-full shadow-lg transition-colors hidden md:block"
           onClick={prevSlide}
           data-testid="button-carousel-prev"
         >
@@ -123,7 +126,7 @@ export default function HeroCarousel() {
         </button>
         
         <button
-          className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-2 rounded-full shadow-lg transition-colors"
+          className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-2 rounded-full shadow-lg transition-colors hidden md:block"
           onClick={nextSlide}
           data-testid="button-carousel-next"
         >

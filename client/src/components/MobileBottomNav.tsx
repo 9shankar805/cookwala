@@ -1,10 +1,8 @@
 import { Link, useLocation } from "wouter";
-import { Home, Calendar, User, MoreHorizontal } from "lucide-react";
-import { useAuth } from "@/hooks/useAuth";
+import { Home, ChefHat, Calendar, User, Menu } from "lucide-react";
 
 export default function MobileBottomNav() {
   const [location] = useLocation();
-  const { isAuthenticated } = useAuth();
 
   const navItems = [
     {
@@ -14,56 +12,52 @@ export default function MobileBottomNav() {
       current: location === "/",
     },
     {
-      name: "Bookings",
+      name: "Menu",
+      href: "/menu",
+      icon: ChefHat,
+      current: location === "/menu",
+    },
+    {
+      name: "Booking",
       href: "/booking",
       icon: Calendar,
       current: location === "/booking",
-      requireAuth: true,
     },
     {
       name: "Profile",
       href: "/profile",
       icon: User,
       current: location === "/profile",
-      requireAuth: true,
     },
     {
       name: "More",
       href: "/more",
-      icon: MoreHorizontal,
+      icon: Menu,
       current: location === "/more",
     },
   ];
 
   return (
-    <nav 
-      className="fixed bottom-0 left-0 right-0 bg-card border-t border-border z-50 md:hidden"
-      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
-      data-testid="mobile-bottom-nav"
-    >
-      <div className="flex items-center justify-around py-3">
+    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50 md:hidden shadow-lg">
+      <div className="flex items-center justify-around py-3 pb-safe">
         {navItems.map((item) => {
           const Icon = item.icon;
-          
-          // Skip auth-required items if not authenticated
-          if (item.requireAuth && !isAuthenticated) {
-            return null;
-          }
-
           return (
             <Link
               key={item.name}
               href={item.href}
-              className={`flex flex-col items-center justify-center py-2 px-3 min-w-0 flex-1 text-sm min-h-12 transition-colors ${
+              className={`flex flex-col items-center justify-center py-1 px-2 min-w-0 flex-1 text-xs transition-all duration-200 ${
                 item.current
-                  ? "text-primary"
-                  : "text-muted-foreground hover:text-primary"
+                  ? "text-orange-600 scale-105"
+                  : "text-gray-500 hover:text-orange-600"
               }`}
-              aria-label={`Navigate to ${item.name}`}
-              data-testid={`mobile-nav-${item.name.toLowerCase()}`}
             >
-              <Icon className={`h-5 w-5 mb-1 ${item.current ? "fill-current" : ""}`} />
-              <span className="truncate">{item.name}</span>
+              <div className={`p-1.5 rounded-full transition-all duration-200 ${
+                item.current ? "bg-orange-100" : "hover:bg-gray-100"
+              }`}>
+                <Icon className="h-4 w-4" />
+              </div>
+              <span className="mt-1 font-medium text-xs">{item.name}</span>
             </Link>
           );
         })}

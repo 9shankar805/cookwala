@@ -1,4 +1,3 @@
-import { Star } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
 interface ProfessionalCardProps {
@@ -18,74 +17,61 @@ export default function ProfessionalCard({
   professional, 
   "data-testid": testId 
 }: ProfessionalCardProps) {
-  const renderStars = (rating: number) => {
-    const stars = [];
-    const fullStars = Math.floor(rating);
-    const hasHalfStar = rating % 1 !== 0;
-
-    for (let i = 0; i < fullStars; i++) {
-      stars.push(
-        <Star key={i} className="h-3 w-3 fill-current text-amber-500" />
-      );
-    }
-
-    if (hasHalfStar) {
-      stars.push(
-        <div key="half" className="relative">
-          <Star className="h-3 w-3 text-gray-300" />
-          <div className="absolute inset-0 overflow-hidden w-1/2">
-            <Star className="h-3 w-3 fill-current text-amber-500" />
-          </div>
-        </div>
-      );
-    }
-
-    const emptyStars = 5 - Math.ceil(rating);
-    for (let i = 0; i < emptyStars; i++) {
-      stars.push(
-        <Star key={`empty-${i}`} className="h-3 w-3 text-gray-300" />
-      );
-    }
-
-    return stars;
-  };
-
   return (
-    <Card className="overflow-hidden hover:shadow-xl transition-shadow duration-300" data-testid={testId}>
-      <img
-        src={professional.profileImageUrl || "https://images.unsplash.com/photo-1566492031773-4f4e44671d66?w=400"}
-        alt={`${professional.name} - Professional`}
-        className="w-full h-32 object-cover"
-        data-testid={`img-professional-${professional.id}`}
-      />
-      <CardContent className="p-4">
-        <h3 className="font-bold text-sm mb-1" data-testid={`text-professional-name-${professional.id}`}>
-          {professional.name}
-        </h3>
-        
-        {professional.speciality && (
-          <p className="text-xs text-muted-foreground mb-1" data-testid={`text-professional-speciality-${professional.id}`}>
-            {professional.speciality}
-          </p>
-        )}
-        
-        {professional.experience && (
-          <p className="text-xs text-muted-foreground mb-2" data-testid={`text-professional-experience-${professional.id}`}>
-            {professional.experience} Years of Experience
-          </p>
-        )}
-        
-        {professional.rating && (
-          <div className="flex items-center" data-testid={`rating-professional-${professional.id}`}>
-            <div className="flex mr-1">
-              {renderStars(parseFloat(professional.rating))}
+    <div className="slider-container swiper-slide mt-3 mb-3" data-testid={testId}>
+      <Card className="mb-3 card">
+        <div className="rounded-circle text-center mt-3">
+          <img
+            alt={`${professional.name} - Professional`}
+            loading="lazy"
+            width="175"
+            height="175"
+            className="rounded-full max-h-full max-w-full"
+            style={{ color: 'transparent' }}
+            src={professional.profileImageUrl || "https://images.unsplash.com/photo-1566492031773-4f4e44671d66?w=400"}
+            data-testid={`img-professional-${professional.id}`}
+          />
+        </div>
+        <CardContent className="card-body">
+          <div className="card-title h5">
+            <div className="row">
+              <div className="text-center col">
+                <h3 className="text-white text-nowrap font-bold text-2xl" data-testid={`text-professional-name-${professional.id}`}>
+                  {professional.name}
+                </h3>
+              </div>
             </div>
-            <span className="text-xs text-muted-foreground">
-              {professional.rating}
-            </span>
+            
+            {professional.speciality && (
+              <div className="row">
+                <div className="text-center col">
+                  <p className="text-white text-sm mb-2" data-testid={`text-professional-speciality-${professional.id}`}>
+                    {professional.speciality}
+                  </p>
+                </div>
+              </div>
+            )}
+            
+            {professional.experience && (
+              <div className="row">
+                <div className="text-center text-white text-sm light-grey-color mb-2 col" data-testid={`text-professional-experience-${professional.id}`}>
+                  {professional.experience} Years of Experience
+                </div>
+              </div>
+            )}
+            
+            {professional.rating && (
+              <div className="row">
+                <div className="text-center text-nowrap col" data-testid={`rating-professional-${professional.id}`}>
+                  <p className="d-inline font-weight-bolder px-3 py-1 rounded" style={{ backgroundColor: 'green', color: 'white', fontSize: '1rem' }}>
+                    {professional.rating}
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
-        )}
-      </CardContent>
-    </Card>
+        </CardContent>
+      </Card>
+    </div>
   );
 }

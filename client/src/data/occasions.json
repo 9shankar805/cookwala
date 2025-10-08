@@ -38,121 +38,121 @@
     "name": "Birthday Party",
     "description": "Celebrate special birthdays with delicious food and memorable moments",
     "category": "special",
-    "imageUrl": "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=800"
+    "imageUrl": "/images/occasions/Birthday Party.jpeg"
   },
   {
     "name": "House Party",
     "description": "Intimate gatherings at home with friends and family",
     "category": "special",
-    "imageUrl": "https://images.unsplash.com/photo-1529543775781-2853d0191d33?w=800"
+    "imageUrl": "/images/occasions/House Party.jpeg"
   },
   {
     "name": "Inviting Guests",
     "description": "Special occasions when hosting important guests at home",
     "category": "special",
-    "imageUrl": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800"
+    "imageUrl": "/images/occasions/Inviting Guests.jpeg"
   },
   {
     "name": "Pooja Ceremony",
     "description": "Religious ceremonies and prayer gatherings at home",
     "category": "special",
-    "imageUrl": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800"
+    "imageUrl": "/images/occasions/Pooja Ceremony.jpeg"
   },
   {
     "name": "Anniversary",
     "description": "Celebrate wedding anniversaries and relationship milestones",
     "category": "special",
-    "imageUrl": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800"
+    "imageUrl": "/images/occasions/Anniversary.jpeg"
   },
   {
     "name": "Baby Shower",
     "description": "Celebration of new life and welcoming the baby",
     "category": "special",
-    "imageUrl": "https://images.unsplash.com/photo-1522079165702-1b05d91b57b8?w=800"
+    "imageUrl": "/images/occasions/Baby Shower.jpeg"
   },
   {
     "name": "House Warming",
     "description": "Celebrate moving into a new home with traditional ceremonies",
     "category": "special",
-    "imageUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800"
+    "imageUrl": "/images/occasions/House Warming.jpeg"
   },
   {
     "name": "Kitty Party",
     "description": "Fun gatherings with friends for socializing and entertainment",
     "category": "special",
-    "imageUrl": "https://images.unsplash.com/photo-1529543775781-2853d0191d33?w=800"
+    "imageUrl": "/images/occasions/Kitty Party.jpeg"
   },
   {
     "name": "High Tea",
     "description": "Elegant afternoon tea parties with sophisticated snacks",
     "category": "special",
-    "imageUrl": "https://images.unsplash.com/photo-1571115764595-644a1f56a55c?w=800"
+    "imageUrl": "/images/occasions/High Tea.jpeg"
   },
   {
     "name": "Corporate Event",
     "description": "Professional gatherings and corporate celebrations",
     "category": "special",
-    "imageUrl": "https://images.unsplash.com/photo-1511578314322-379afb476865?w=800"
+    "imageUrl": "/images/occasions/Corporate Event.jpeg"
   },
   {
     "name": "Weekend Chill",
     "description": "Relaxed weekend gatherings with casual dining",
     "category": "special",
-    "imageUrl": "https://images.unsplash.com/photo-1529543775781-2853d0191d33?w=800"
+    "imageUrl": "/images/occasions/Weekend Chill.jpeg"
   },
   {
     "name": "Other Occasion",
     "description": "Custom occasions and personalized celebrations",
     "category": "special",
-    "imageUrl": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800"
+    "imageUrl": "/images/occasions/Other Occasion.jpeg"
   },
   {
     "name": "Bachelor Party",
     "description": "Pre-wedding celebration for the groom-to-be",
     "category": "wedding",
-    "imageUrl": "https://images.unsplash.com/photo-1529543775781-2853d0191d33?w=800"
+    "imageUrl": "/images/wedding/Bachelor Party.jpeg"
   },
   {
     "name": "Hen's Night",
     "description": "Pre-wedding celebration for the bride-to-be",
     "category": "wedding",
-    "imageUrl": "https://images.unsplash.com/photo-1522079165702-1b05d91b57b8?w=800"
+    "imageUrl": "/images/wedding/Hen%27s%20Night.jpeg"
   },
   {
     "name": "Roka",
     "description": "Traditional ceremony marking the engagement",
     "category": "wedding",
-    "imageUrl": "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=800"
+    "imageUrl": "/images/wedding/Roka.jpeg"
   },
   {
     "name": "Engagement",
     "description": "Formal engagement ceremony with family and friends",
     "category": "wedding",
-    "imageUrl": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800"
+    "imageUrl": "/images/wedding/Engagement Function.jpeg"
   },
   {
     "name": "Haldi",
     "description": "Pre-wedding turmeric ceremony for purification",
     "category": "wedding",
-    "imageUrl": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800"
+    "imageUrl": "/images/wedding/Haldi.jpeg"
   },
   {
     "name": "Mehendi",
     "description": "Traditional henna application ceremony before wedding",
     "category": "wedding",
-    "imageUrl": "https://images.unsplash.com/photo-1522079165702-1b05d91b57b8?w=800"
+    "imageUrl": "/images/wedding/Mehndi Event.jpeg"
   },
   {
     "name": "Wedding",
     "description": "The main wedding ceremony and celebration",
     "category": "wedding",
-    "imageUrl": "https://images.unsplash.com/photo-1519741497674-611481863552?w=800"
+    "imageUrl": "/images/wedding/Wedding.jpeg"
   },
   {
     "name": "Reception",
     "description": "Post-wedding celebration and reception party",
     "category": "wedding",
-    "imageUrl": "https://images.unsplash.com/photo-1519741497674-611481863552?w=800"
+    "imageUrl": "/images/wedding/Reception.jpeg"
   },
   {
     "name": "Bachelorette Party",

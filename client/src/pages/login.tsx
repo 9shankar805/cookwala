@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,10 +17,11 @@ import {
   createAccountWithEmail,
   signInWithPhone,
   setupRecaptcha
-} from "@/lib/firebase";
+} from "../lib/firebase";
 
 export default function LoginPage() {
   const { toast } = useToast();
+  const [, setLocation] = useLocation();
   
   // Form states
   const [email, setEmail] = useState("");
@@ -45,8 +47,8 @@ export default function LoginPage() {
         title: "Success!",
         description: "Signed in with Google successfully.",
       });
-      // Handle successful sign-in (redirect, etc.)
-      console.log("Google user:", user);
+      // Redirect to booking page
+      setLocation("/booking");
     } catch (error: any) {
       toast({
         title: "Error",
@@ -73,7 +75,8 @@ export default function LoginPage() {
         title: "Success!",
         description: `${isSignUp ? 'Account created' : 'Signed in'} successfully.`,
       });
-      console.log("Email user:", user);
+      // Redirect to booking page
+      setLocation("/booking");
     } catch (error: any) {
       toast({
         title: "Error",
@@ -110,7 +113,8 @@ export default function LoginPage() {
           title: "Success!",
           description: "Phone number verified successfully.",
         });
-        console.log("Phone user:", user);
+        // Redirect to booking page
+        setLocation("/booking");
       }
     } catch (error: any) {
       toast({

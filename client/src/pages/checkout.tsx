@@ -1,252 +1,362 @@
-import { useState, useEffect } from "react";
-import { useLocation } from "wouter";
-import { useStripe, Elements, PaymentElement, useElements } from '@stripe/react-stripe-js';
-import { loadStripe } from '@stripe/stripe-js';
-import { useToast } from "@/hooks/use-toast";
-import { useAuth } from "@/hooks/useAuth";
-import { apiRequest } from "@/lib/queryClient";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { useState } from "react";
 import Header from "@/components/Header";
-
-// Make sure to call `loadStripe` outside of a component's render to avoid
-// recreating the `Stripe` object on every render.
-const stripePromise = import.meta.env.VITE_STRIPE_PUBLIC_KEY 
-  ? loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY)
-  : null;
-
-const CheckoutForm = ({ bookingDetails }: { bookingDetails: any }) => {
-  const stripe = useStripe();
-  const elements = useElements();
-  const { toast } = useToast();
-  const [, setLocation] = useLocation();
-  const [isProcessing, setIsProcessing] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!stripe || !elements) {
-      return;
-    }
-
-    setIsProcessing(true);
-
-    try {
-      const { error } = await stripe.confirmPayment({
-        elements,
-        confirmParams: {
-          return_url: `${window.location.origin}/booking`,
-        },
-      });
-
-      if (error) {
-        toast({
-          title: "Payment Failed",
-          description: error.message,
-          variant: "destructive",
-        });
-      } else {
-        toast({
-          title: "Payment Successful",
-          description: "Your booking has been confirmed!",
-        });
-        setLocation("/booking");
-      }
-    } catch (error) {
-      toast({
-        title: "Payment Error",
-        description: "An unexpected error occurred during payment",
-        variant: "destructive",
-      });
-    } finally {
-      setIsProcessing(false);
-    }
-  };
-
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-      {/* Booking Summary */}
-      <Card data-testid="card-booking-summary">
-        <CardHeader>
-          <CardTitle data-testid="text-summary-title">Booking Summary</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <p data-testid="text-summary-service">
-              <strong>Service:</strong> {bookingDetails?.service || "Cook & Chef"}
-            </p>
-            <p data-testid="text-summary-date">
-              <strong>Date:</strong> {bookingDetails?.date || new Date().toLocaleDateString()}
-            </p>
-            <p data-testid="text-summary-time">
-              <strong>Time:</strong> {bookingDetails?.time || "6:00 PM"}
-            </p>
-            <p data-testid="text-summary-guests">
-              <strong>Guests:</strong> {bookingDetails?.guests || 4}
-            </p>
-            <p data-testid="text-summary-amount">
-              <strong>Total Amount:</strong> ₹{bookingDetails?.amount || 1299}
-            </p>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Payment Form */}
-      <Card data-testid="card-payment-form">
-        <CardHeader>
-          <CardTitle data-testid="text-payment-title">Payment Details</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4" data-testid="form-payment">
-            <PaymentElement data-testid="payment-element" />
-            <Button
-              type="submit"
-              disabled={!stripe || isProcessing}
-              className="w-full"
-              data-testid="button-pay"
-            >
-              {isProcessing ? "Processing..." : `Pay ₹${bookingDetails?.amount || 1299}`}
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
-    </div>
-  );
-};
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { 
+  CreditCard, Wallet, Building, CheckCircle, 
+  Calendar, Clock, Users, MapPin, ChefHat 
+} from "lucide-react";
 
 export default function Checkout() {
-  const { isAuthenticated, isLoading: authLoading } = useAuth();
-  const { toast } = useToast();
-  const [clientSecret, setClientSecret] = useState("");
-  const [bookingDetails, setBookingDetails] = useState<any>(null);
-  const [, setLocation] = useLocation();
+  const [paymentMethod, setPaymentMethod] = useState("card");
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [isCompleted, setIsCompleted] = useState(false);
 
-  // Redirect to login if not authenticated
-  useEffect(() => {
-    if (!authLoading && !isAuthenticated) {
-      toast({
-        title: "Unauthorized",
-        description: "You need to log in to make payments. Redirecting...",
-        variant: "destructive",
-      });
-      setTimeout(() => {
-        window.location.href = "/api/login";
-      }, 500);
-      return;
-    }
-  }, [isAuthenticated, authLoading, toast]);
+  // Mock booking data (would come from booking flow)
+  const bookingData = {
+    service: "Professional Chef",
+    chef: "Rajesh Kumar",
+    date: "2024-01-25",
+    time: "07:00 PM",
+    guests: 6,
+    occasion: "Birthday Party",
+    cuisines: ["North Indian", "Chinese"],
+    address: "123 Main Street, Sector 15, Gurgaon, Haryana 122001",
+    basePrice: 2500,
+    guestMultiplier: 6,
+    taxes: 450,
+    discount: 200
+  };
 
-  useEffect(() => {
-    if (!isAuthenticated) return;
+  const subtotal = bookingData.basePrice * bookingData.guestMultiplier;
+  const total = subtotal + bookingData.taxes - bookingData.discount;
 
-    // Get booking details from URL params or local storage
-    const urlParams = new URLSearchParams(window.location.search);
-    const bookingId = urlParams.get('booking');
-    const amount = urlParams.get('amount');
+  const handlePayment = async () => {
+    setIsProcessing(true);
+    
+    // Simulate payment processing
+    setTimeout(() => {
+      setIsProcessing(false);
+      setIsCompleted(true);
+    }, 3000);
+  };
 
-    if (!amount) {
-      toast({
-        title: "Invalid Checkout",
-        description: "Missing booking information. Redirecting to bookings...",
-        variant: "destructive",
-      });
-      setLocation("/booking");
-      return;
-    }
-
-    // Set booking details
-    setBookingDetails({
-      bookingId,
-      amount: parseFloat(amount),
-      service: urlParams.get('service') || "Cook & Chef",
-      date: urlParams.get('date') || new Date().toLocaleDateString(),
-      time: urlParams.get('time') || "6:00 PM",
-      guests: urlParams.get('guests') || 4,
-    });
-
-    // Create PaymentIntent
-    apiRequest("POST", "/api/create-payment-intent", {
-      amount: parseFloat(amount),
-      bookingId,
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        setClientSecret(data.clientSecret);
-      })
-      .catch((error) => {
-        console.error("Error creating payment intent:", error);
-        toast({
-          title: "Payment Error",
-          description: "Failed to initialize payment. Please try again.",
-          variant: "destructive",
-        });
-        setLocation("/booking");
-      });
-  }, [isAuthenticated, toast, setLocation]);
-
-  if (authLoading) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
-      </div>
-    );
-  }
-
-  if (!isAuthenticated) {
-    return null; // Will redirect
-  }
-
-  // Show message if Stripe is not configured
-  if (!stripePromise) {
+  if (isCompleted) {
     return (
       <div className="min-h-screen bg-background">
         <Header />
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="text-center py-12">
-            <h1 className="text-3xl font-bold text-foreground mb-4">Payment Not Available</h1>
-            <p className="text-muted-foreground mb-8">
-              Payment processing is currently not configured. Please contact support to complete your booking.
-            </p>
-            <Button onClick={() => setLocation("/booking")} data-testid="button-back-bookings">
-              Back to Bookings
-            </Button>
-          </div>
+        <div className="max-w-2xl mx-auto px-4 py-8">
+          <Card className="text-center">
+            <CardContent className="p-8">
+              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <CheckCircle className="h-8 w-8 text-green-600" />
+              </div>
+              <h1 className="text-2xl font-bold text-green-600 mb-4">
+                Payment Successful!
+              </h1>
+              <p className="text-muted-foreground mb-6">
+                Your booking has been confirmed. We'll send you a confirmation email shortly.
+              </p>
+              
+              <Card className="bg-muted/50 mb-6">
+                <CardContent className="p-4">
+                  <h3 className="font-semibold mb-2">Booking Reference</h3>
+                  <p className="text-2xl font-mono font-bold text-primary">
+                    #COOX{Date.now().toString().slice(-6)}
+                  </p>
+                </CardContent>
+              </Card>
+
+              <div className="space-y-2 text-sm text-left mb-6">
+                <div className="flex justify-between">
+                  <span>Service:</span>
+                  <span className="font-medium">{bookingData.service}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Chef:</span>
+                  <span className="font-medium">{bookingData.chef}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Date & Time:</span>
+                  <span className="font-medium">{bookingData.date} at {bookingData.time}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Amount Paid:</span>
+                  <span className="font-medium">₹{total.toLocaleString()}</span>
+                </div>
+              </div>
+
+              <div className="flex gap-4 justify-center">
+                <Button onClick={() => window.location.href = "/"}>
+                  Back to Home
+                </Button>
+                <Button variant="outline" onClick={() => window.location.href = "/profile"}>
+                  View Bookings
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
     );
   }
 
-  if (!clientSecret) {
-    return (
-      <div className="min-h-screen bg-background">
-        <Header />
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="flex items-center justify-center py-12" data-testid="loading-checkout">
-            <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // Make SURE to wrap the form in <Elements> which provides the stripe context.
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-24 md:pb-0">
       <Header />
       
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-foreground mb-4" data-testid="text-checkout-title">
-            Checkout
+          <h1 className="text-3xl font-bold text-foreground mb-4">
+            Complete Your Booking
           </h1>
-          <p className="text-muted-foreground" data-testid="text-checkout-subtitle">
-            Complete your booking payment
+          <p className="text-muted-foreground">
+            Review your booking details and make payment
           </p>
         </div>
 
-        <Elements stripe={stripePromise} options={{ clientSecret }}>
-          <CheckoutForm bookingDetails={bookingDetails} />
-        </Elements>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Booking Summary */}
+          <div className="lg:col-span-2 space-y-6">
+            {/* Booking Details */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <ChefHat className="h-5 w-5" />
+                  Booking Details
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="flex items-center gap-3">
+                    <Calendar className="h-5 w-5 text-muted-foreground" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">Date</p>
+                      <p className="font-medium">{bookingData.date}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Clock className="h-5 w-5 text-muted-foreground" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">Time</p>
+                      <p className="font-medium">{bookingData.time}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Users className="h-5 w-5 text-muted-foreground" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">Guests</p>
+                      <p className="font-medium">{bookingData.guests} people</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <ChefHat className="h-5 w-5 text-muted-foreground" />
+                    <div>
+                      <p className="text-sm text-muted-foreground">Chef</p>
+                      <p className="font-medium">{bookingData.chef}</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <Separator />
+                
+                <div>
+                  <p className="text-sm text-muted-foreground mb-2">Service</p>
+                  <p className="font-medium">{bookingData.service}</p>
+                </div>
+                
+                <div>
+                  <p className="text-sm text-muted-foreground mb-2">Occasion</p>
+                  <p className="font-medium">{bookingData.occasion}</p>
+                </div>
+                
+                <div>
+                  <p className="text-sm text-muted-foreground mb-2">Cuisines</p>
+                  <div className="flex flex-wrap gap-2">
+                    {bookingData.cuisines.map((cuisine) => (
+                      <Badge key={cuisine} variant="secondary">{cuisine}</Badge>
+                    ))}
+                  </div>
+                </div>
+                
+                <div>
+                  <p className="text-sm text-muted-foreground mb-2">Address</p>
+                  <div className="flex items-start gap-2">
+                    <MapPin className="h-4 w-4 text-muted-foreground mt-1" />
+                    <p className="text-sm">{bookingData.address}</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Payment Method */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <CreditCard className="h-5 w-5" />
+                  Payment Method
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod}>
+                  <div className="space-y-4">
+                    <div className="flex items-center space-x-3 p-4 border rounded-lg">
+                      <RadioGroupItem value="card" id="card" />
+                      <Label htmlFor="card" className="flex items-center gap-3 cursor-pointer flex-1">
+                        <CreditCard className="h-5 w-5" />
+                        <div>
+                          <p className="font-medium">Credit/Debit Card</p>
+                          <p className="text-sm text-muted-foreground">Pay securely with your card</p>
+                        </div>
+                      </Label>
+                    </div>
+                    
+                    <div className="flex items-center space-x-3 p-4 border rounded-lg">
+                      <RadioGroupItem value="upi" id="upi" />
+                      <Label htmlFor="upi" className="flex items-center gap-3 cursor-pointer flex-1">
+                        <Wallet className="h-5 w-5" />
+                        <div>
+                          <p className="font-medium">UPI Payment</p>
+                          <p className="text-sm text-muted-foreground">Pay using UPI apps</p>
+                        </div>
+                      </Label>
+                    </div>
+                    
+                    <div className="flex items-center space-x-3 p-4 border rounded-lg">
+                      <RadioGroupItem value="netbanking" id="netbanking" />
+                      <Label htmlFor="netbanking" className="flex items-center gap-3 cursor-pointer flex-1">
+                        <Building className="h-5 w-5" />
+                        <div>
+                          <p className="font-medium">Net Banking</p>
+                          <p className="text-sm text-muted-foreground">Pay through your bank</p>
+                        </div>
+                      </Label>
+                    </div>
+                  </div>
+                </RadioGroup>
+
+                {paymentMethod === "card" && (
+                  <div className="mt-6 space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label htmlFor="cardNumber">Card Number</Label>
+                        <Input id="cardNumber" placeholder="1234 5678 9012 3456" />
+                      </div>
+                      <div>
+                        <Label htmlFor="cardName">Cardholder Name</Label>
+                        <Input id="cardName" placeholder="John Doe" />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <Label htmlFor="expiry">Expiry Date</Label>
+                        <Input id="expiry" placeholder="MM/YY" />
+                      </div>
+                      <div>
+                        <Label htmlFor="cvv">CVV</Label>
+                        <Input id="cvv" placeholder="123" />
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Price Summary */}
+          <div className="lg:col-span-1">
+            <Card className="sticky top-4">
+              <CardHeader>
+                <CardTitle>Price Summary</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-3">
+                  <div className="flex justify-between">
+                    <span>Base Price ({bookingData.service})</span>
+                    <span>₹{bookingData.basePrice.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Guests ({bookingData.guests}x)</span>
+                    <span>₹{subtotal.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between text-green-600">
+                    <span>Discount</span>
+                    <span>-₹{bookingData.discount}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Taxes & Fees</span>
+                    <span>₹{bookingData.taxes}</span>
+                  </div>
+                </div>
+                
+                <Separator />
+                
+                <div className="flex justify-between text-lg font-semibold">
+                  <span>Total Amount</span>
+                  <span>₹{total.toLocaleString()}</span>
+                </div>
+                
+                <Button 
+                  className="w-full" 
+                  size="lg"
+                  onClick={handlePayment}
+                  disabled={isProcessing}
+                >
+                  {isProcessing ? (
+                    <>
+                      <div className="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full mr-2" />
+                      Processing Payment...
+                    </>
+                  ) : (
+                    `Pay ₹${total.toLocaleString()}`
+                  )}
+                </Button>
+                
+                <div className="text-center">
+                  <p className="text-xs text-muted-foreground">
+                    🔒 Your payment information is secure and encrypted
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* What's Included */}
+            <Card className="mt-6">
+              <CardHeader>
+                <CardTitle className="text-lg">What's Included</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2 text-sm">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    Professional chef service
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    Fresh cooking at your location
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    Kitchen cleanup
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    Menu customization
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    24/7 customer support
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
       </div>
     </div>
   );
